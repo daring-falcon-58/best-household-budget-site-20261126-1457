@@ -1,270 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rumah Tangga — Household Budget</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23145c3b'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3ERp%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<title>Rumah Tangga — Anggaran Keluarga</title>
+<meta name="description" content="Rumah Tangga: situs anggaran rumah tangga. Lacak pemasukan, pengeluaran, tagihan bulanan, dan target tabungan keluarga — data tersimpan di peramban Anda, tanpa akun dan tanpa jaringan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e7a4d'/%3E%3Ctext x='32' y='43' font-size='26' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3ERp%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">Rp</span>
-    <div>
+    <div class="brand-text">
       <h1>Rumah Tangga</h1>
-      <p class="tagline">Household budget, kept in one place</p>
+      <p class="tagline">Anggaran keluarga, rapi dan terkendali</p>
     </div>
   </div>
-  <nav class="mainnav" aria-label="Sections">
-    <a href="#dashboard" data-nav="dashboard">Dashboard</a>
-    <a href="#transactions" data-nav="transactions">Transactions</a>
-    <a href="#categories" data-nav="categories">Categories</a>
-    <a href="#bills" data-nav="bills">Bills</a>
-    <a href="#goals" data-nav="goals">Goals</a>
-    <a href="#reports" data-nav="reports">Reports</a>
-  </nav>
   <div class="monthbox">
-    <label for="monthSelect">Month</label>
-    <select id="monthSelect"></select>
+    <span class="month-label">Bulan berjalan</span>
+    <strong class="month-now">November 2026</strong>
+    <span class="rate-pill" id="ratePill" title="Persentase pemasukan yang tersisa sebagai tabungan">Tabungan 32%</span>
   </div>
 </header>
-
-<main>
-  <!-- ============ DASHBOARD ============ -->
-  <section id="view-dashboard" class="view">
-    <div class="pagehead">
-      <h2>November 2026 overview</h2>
-      <p class="lede">Income, spending and savings for the household this month — every figure below comes from the transactions list and can be edited there.</p>
-    </div>
-    <div class="statgrid">
-      <article class="stat income">
-        <h3>Income</h3>
-        <p class="stat-value" id="statIncome">Rp 0</p>
-        <p class="stat-sub" id="statIncomeSub"></p>
-      </article>
-      <article class="stat expense">
-        <h3>Spent</h3>
-        <p class="stat-value" id="statSpent">Rp 0</p>
-        <p class="stat-sub" id="statSpentSub"></p>
-      </article>
-      <article class="stat balance">
-        <h3>Left to save</h3>
-        <p class="stat-value" id="statLeft">Rp 0</p>
-        <p class="stat-sub" id="statLeftSub"></p>
-      </article>
-      <article class="stat savings">
-        <h3>Savings rate</h3>
-        <p class="stat-value" id="statRate">0%</p>
-        <p class="stat-sub" id="statRateSub"></p>
-      </article>
-    </div>
-
-    <div class="alert" id="budgetAlert" role="status"></div>
-
-    <div class="twocol">
-      <article class="card">
-        <h3>Income vs spending — last 6 months</h3>
-        <canvas id="trendChart" width="640" height="300" aria-label="Bar chart of income versus spending for June to November 2026"></canvas>
-        <p class="caption" id="trendCaption"></p>
-      </article>
-      <article class="card">
-        <h3>Where November's money went</h3>
-        <canvas id="donutChart" width="320" height="300" aria-label="Donut chart of spending by category"></canvas>
-        <ul class="legend" id="donutLegend"></ul>
-      </article>
-    </div>
-
-    <div class="twocol">
-      <article class="card">
-        <h3>Upcoming bills</h3>
-        <ul class="billmini" id="upcomingBills"></ul>
-        <p><a class="textlink" href="#bills">See all bills &rarr;</a></p>
-      </article>
-      <article class="card">
-        <h3>Savings goals</h3>
-        <div id="goalMini"></div>
-        <p><a class="textlink" href="#goals">See all goals &rarr;</a></p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ TRANSACTIONS ============ -->
-  <section id="view-transactions" class="view" hidden>
-    <div class="pagehead">
-      <h2>Transactions</h2>
-      <p class="lede">Every rupiah in and out. Add a transaction, or edit or delete one — the dashboard, categories and reports update at once.</p>
-    </div>
-
-    <article class="card formcard">
-      <h3 id="txnFormTitle">Add a transaction</h3>
-      <form id="txnForm">
-        <input type="hidden" id="txnId" value="">
-        <div class="formrow">
-          <label>Type
-            <select id="txnType">
-              <option value="expense">Expense</option>
-              <option value="income">Income</option>
-            </select>
-          </label>
-          <label>Date <input type="date" id="txnDate" value="2026-11-26" required></label>
-          <label class="wide">Description <input type="text" id="txnDesc" placeholder="e.g. Weekly groceries" maxlength="80" required></label>
-        </div>
-        <div class="formrow">
-          <label>Category
-            <select id="txnCategory"></select>
-          </label>
-          <label>Amount (Rp) <input type="number" id="txnAmount" min="1" step="1" placeholder="250000" required></label>
-          <div class="formbtns">
-            <button type="submit" class="btn primary" id="txnSubmit">Add transaction</button>
-            <button type="button" class="btn" id="txnCancel" hidden>Cancel edit</button>
-          </div>
-        </div>
-        <p class="formnote" id="txnMsg" role="status"></p>
-      </form>
-    </article>
-
-    <article class="card">
-      <div class="toolbar">
-        <label>Search <input type="search" id="txnSearch" placeholder="Search description…"></label>
-        <label>Category
-          <select id="txnFilterCat"><option value="">All categories</option></select>
-        </label>
-        <label>Type
-          <select id="txnFilterType">
-            <option value="">All</option>
-            <option value="income">Income only</option>
-            <option value="expense">Expenses only</option>
-          </select>
-        </label>
-        <button type="button" class="btn" id="exportCsv">Export this month (CSV)</button>
-      </div>
-      <div class="tablewrap">
-        <table id="txnTable">
-          <thead>
-            <tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th class="num">Amount</th><th>Actions</th></tr>
-          </thead>
-          <tbody id="txnBody"></tbody>
-          <tfoot>
-            <tr><td colspan="4">Month total</td><td class="num" id="txnTotal"></td><td></td></tr>
-          </tfoot>
-        </table>
-      </div>
-      <p class="caption" id="txnCount"></p>
-    </article>
-  </section>
-
-  <!-- ============ CATEGORIES ============ -->
-  <section id="view-categories" class="view" hidden>
-    <div class="pagehead">
-      <h2>Categories &amp; monthly budgets</h2>
-      <p class="lede">Set a monthly limit per category and watch spending against it. Bars turn amber past 80% and red over the limit.</p>
-    </div>
-    <div class="statgrid">
-      <article class="stat"><h3>Budgeted this month</h3><p class="stat-value" id="catBudgetTotal">Rp 0</p><p class="stat-sub">Across all spending categories</p></article>
-      <article class="stat"><h3>Spent vs budget</h3><p class="stat-value" id="catSpentTotal">Rp 0</p><p class="stat-sub" id="catSpentSub"></p></article>
-      <article class="stat"><h3>Categories over limit</h3><p class="stat-value" id="catOverCount">0</p><p class="stat-sub" id="catOverSub"></p></article>
-    </div>
-    <article class="card">
-      <div id="catList"></div>
-    </article>
-  </section>
-
-  <!-- ============ BILLS ============ -->
-  <section id="view-bills" class="view" hidden>
-    <div class="pagehead">
-      <h2>Bills &amp; reminders</h2>
-      <p class="lede">Recurring household bills. Mark a bill paid when you pay it; unpaid bills past their due day are flagged overdue.</p>
-    </div>
-    <div class="statgrid">
-      <article class="stat"><h3>Due this month</h3><p class="stat-value" id="billDueTotal">Rp 0</p><p class="stat-sub" id="billDueSub"></p></article>
-      <article class="stat"><h3>Paid</h3><p class="stat-value" id="billPaidTotal">Rp 0</p><p class="stat-sub" id="billPaidSub"></p></article>
-      <article class="stat"><h3>Still to pay</h3><p class="stat-value" id="billUnpaidTotal">Rp 0</p><p class="stat-sub" id="billUnpaidSub"></p></article>
-    </div>
-    <article class="card formcard">
-      <h3>Add a bill</h3>
-      <form id="billForm">
-        <div class="formrow">
-          <label class="wide">Bill name <input type="text" id="billName" placeholder="e.g. Electricity — PLN" maxlength="60" required></label>
-          <label>Amount (Rp) <input type="number" id="billAmount" min="1" step="1" placeholder="450000" required></label>
-          <label>Due day of month <input type="number" id="billDay" min="1" max="28" value="10" required></label>
-          <div class="formbtns"><button type="submit" class="btn primary">Add bill</button></div>
-        </div>
-        <p class="formnote" id="billMsg" role="status"></p>
-      </form>
-    </article>
-    <article class="card">
-      <ul class="billlist" id="billList"></ul>
-    </article>
-  </section>
-
-  <!-- ============ GOALS ============ -->
-  <section id="view-goals" class="view" hidden>
-    <div class="pagehead">
-      <h2>Savings goals</h2>
-      <p class="lede">What the household is saving for. Add money to a goal whenever there is spare cash — the bar and the date estimate move with it.</p>
-    </div>
-    <div class="statgrid">
-      <article class="stat"><h3>Total saved</h3><p class="stat-value" id="goalSavedTotal">Rp 0</p><p class="stat-sub" id="goalSavedSub"></p></article>
-      <article class="stat"><h3>Total targets</h3><p class="stat-value" id="goalTargetTotal">Rp 0</p><p class="stat-sub">Across all goals</p></article>
-    </div>
-    <article class="card formcard">
-      <h3>Start a new goal</h3>
-      <form id="goalForm">
-        <div class="formrow">
-          <label class="wide">Goal <input type="text" id="goalName" placeholder="e.g. New motorcycle" maxlength="60" required></label>
-          <label>Target (Rp) <input type="number" id="goalTarget" min="1" step="1" placeholder="15000000" required></label>
-          <label>Already saved (Rp) <input type="number" id="goalSaved" min="0" step="1" value="0" required></label>
-          <div class="formbtns"><button type="submit" class="btn primary">Add goal</button></div>
-        </div>
-        <p class="formnote" id="goalMsg" role="status"></p>
-      </form>
-    </article>
-    <div id="goalList"></div>
-  </section>
-
-  <!-- ============ REPORTS ============ -->
-  <section id="view-reports" class="view" hidden>
-    <div class="pagehead">
-      <h2>Reports</h2>
-      <p class="lede">Six months of household money at a glance, plus the category totals for the selected month.</p>
-    </div>
-    <article class="card">
-      <h3>Monthly summary — June to November 2026</h3>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th>Month</th><th class="num">Income</th><th class="num">Spending</th><th class="num">Saved</th><th class="num">Savings rate</th></tr></thead>
-          <tbody id="reportBody"></tbody>
-        </table>
-      </div>
-      <p class="caption" id="reportCaption"></p>
-    </article>
-    <article class="card">
-      <h3>Category totals — <span id="reportMonthLabel">November 2026</span></h3>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th>Category</th><th class="num">Spent</th><th class="num">Share</th><th class="num">Budget</th><th>Verdict</th></tr></thead>
-          <tbody id="reportCatBody"></tbody>
-        </table>
-      </div>
-    </article>
-    <article class="card">
-      <h3>Your data</h3>
-      <p class="lede">Everything on this site is stored only in this browser (localStorage). Nothing is sent anywhere — the site makes no network requests at all.</p>
-      <div class="formbtns">
-        <button type="button" class="btn" id="exportAllCsv">Download all transactions (CSV)</button>
-        <button type="button" class="btn danger" id="resetData">Reset to the example household</button>
-      </div>
-      <p class="formnote" id="dataMsg" role="status"></p>
-    </article>
-  </section>
-</main>
-
-<footer>
-  <p><strong>Rumah Tangga</strong> — a household budget site that runs entirely in your browser. Example household: two adults, one child, monthly income Rp 10,050,000. All figures are editable; your edits are saved in this browser only.</p>
-  <p class="fineprint">Static files, no network requests, no accounts, no tracking. Works on desktop and on a phone.</p>
+<nav class="mainnav" aria-label="Bagian situs">
+  <a href="#/dashboard" data-route="dashboard">Dasbor</a>
+  <a href="#/transactions" data-route="transactions">Transaksi</a>
+  <a href="#/categories" data-route="categories">Kategori</a>
+  <a href="#/bills" data-route="bills">Tagihan</a>
+  <a href="#/goals" data-route="goals">Target</a>
+  <a href="#/reports" data-route="reports">Laporan</a>
+</nav>
+<main id="view" aria-live="polite"></main>
+<footer class="foot">
+  <p>Semua angka dan catatan tersimpan di peramban Anda (localStorage). Situs ini tidak mengirim apa pun ke internet dan tidak meminta akun.</p>
+  <p class="foot-note">Contoh keluarga: ayah, ibu, dan satu anak — November 2026.</p>
 </footer>
-
-<script src="app.js"></script>
+<script type="module" src="./main.js"></script>
 </body>
 </html>
