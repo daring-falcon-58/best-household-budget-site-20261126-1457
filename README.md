@@ -1,5 +1,11 @@
 # Rumah Tangga — Household Budget Site
 
+[![make.fun · best-household-budget-site-20261126-1457](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/daring-falcon-58/best-household-budget-site-20261126-1457/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/daring-falcon-58/best-household-budget-site-20261126-1457/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+
+[View the bounty on make.fun](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+
 ![offline](https://img.shields.io/badge/offline-zero%20network%20requests-brightgreen)
 ![vanilla](https://img.shields.io/badge/vanilla%20JS-no%20framework-blue)
 ![storage](https://img.shields.io/badge/storage-localStorage%20only-orange)
